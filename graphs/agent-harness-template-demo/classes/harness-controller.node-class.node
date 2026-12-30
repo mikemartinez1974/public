@@ -1,0 +1,1401 @@
+{
+  "fileVersion": "1.0",
+  "metadata": {
+    "created": "2026-12-30",
+    "modified": "2026-12-30",
+    "author": "Twilite",
+    "tags": [
+      "agent-harness",
+      "node-class",
+      "demo"
+    ]
+  },
+  "settings": {
+    "theme": null,
+    "edgeRouting": "orthogonal",
+    "autoSave": false
+  },
+  "nodes": [
+    {
+      "id": "harness-controller-class-declaration",
+      "type": "root",
+      "label": "Controller · Class",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 380,
+      "height": 240,
+      "ports": [
+        {
+          "id": "ground",
+          "key": "ground",
+          "label": "ground",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "role": "ground"
+        },
+        {
+          "id": "surfaces",
+          "key": "surfaces",
+          "label": "surfaces",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "role": "surface",
+          "allowedEdgeTypes": [
+            "surface"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "surface",
+            "required": false,
+            "repeatable": true,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "view",
+                "targetPort": "root"
+              }
+            ]
+          }
+        },
+        {
+          "id": "environment",
+          "key": "environment",
+          "label": "environment",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 45,
+          "role": "environment",
+          "allowedEdgeTypes": [
+            "environment"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "environment",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "face",
+                "targetPort": "root"
+              }
+            ]
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "ground",
+          "key": "ground",
+          "label": "ground",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "role": "ground",
+          "portId": "ground"
+        },
+        {
+          "id": "surfaces",
+          "key": "surfaces",
+          "label": "surfaces",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "role": "surface",
+          "allowedEdgeTypes": [
+            "surface"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "surface",
+            "required": false,
+            "repeatable": true,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "view",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "surfaces"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class",
+          "nodeId": "harness-controller",
+          "name": "Controller Class",
+          "version": "0.1.0",
+          "description": "What happens when a step fails, stalls or finishes: retries, timeouts, checkpoints and the failure response. It decides; it runs nothing."
+        },
+        "intent": {
+          "kind": "node-class",
+          "scope": "private"
+        },
+        "document": {
+          "url": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-controller.node-class.node"
+        },
+        "_placement": {
+          "version": 1,
+          "state": "manually-shaped",
+          "source": "manual",
+          "updatedAt": 1789705190346,
+          "reason": "node-drag"
+        },
+        "settings": {
+          "theme": null,
+          "backgroundImage": null,
+          "defaultNodeColor": "#1976d2",
+          "defaultEdgeColor": "",
+          "snapToGrid": false,
+          "gridSize": 20,
+          "edgeRouting": "orthogonal",
+          "layout": {
+            "mode": "manual",
+            "defaultLayout": "layered",
+            "direction": "DOWN",
+            "edgeLaneGapPx": 18,
+            "serpentine": {
+              "maxPerRow": 6
+            },
+            "cycleFallback": {
+              "enabled": true
+            },
+            "elk": {
+              "algorithm": "fixed",
+              "edgeRouting": "ORTHOGONAL",
+              "portConstraints": "FIXED_SIDE",
+              "nodeSpacing": 120,
+              "layeredEdgeSpacing": 80
+            }
+          },
+          "autoSave": false
+        },
+        "events": [
+          {
+            "eventKey": "graph.structure.changed",
+            "label": "Graph structure changed",
+            "payloadContract": {
+              "type": "object"
+            }
+          },
+          {
+            "eventKey": "graph.changed",
+            "label": "Graph changed",
+            "payloadContract": {
+              "type": "object"
+            }
+          }
+        ],
+        "nodeClass": {
+          "contractVersion": "1.0.0",
+          "key": "harness-controller",
+          "label": "Controller",
+          "meaning": "What happens when a step fails, stalls or finishes: retries, timeouts, checkpoints and the failure response. It decides; it runs nothing.",
+          "requiredDataKeys": [
+            "title",
+            "maxRetries",
+            "stepTimeoutMinutes",
+            "onFailure",
+            "onTimeout",
+            "checkpoint"
+          ],
+          "nodeDef": {
+            "key": "harness-controller",
+            "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-controller.node-class.node",
+            "source": "github",
+            "version": ">=0.1.0",
+            "defaults": {
+              "label": "Controller",
+              "size": {
+                "width": 700,
+                "height": 640
+              },
+              "showLabel": false,
+              "data": {
+                "title": "Controller",
+                "maxRetries": "2",
+                "stepTimeoutMinutes": "30",
+                "onFailure": "stop",
+                "onTimeout": "retry",
+                "checkpoint": "at-gates",
+                "presentation": {
+                  "glyph": {
+                    "kind": "svg",
+                    "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Controller'><rect x='3' y='3' width='114' height='114' rx='12' fill='#3A2418' stroke='#B8643A' stroke-width='2'/><g color='#FFB085'><path d='M30 60a30 30 0 0 1 52-20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 24v18H64' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M90 60a30 30 0 0 1-52 20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M38 96V78h18' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+                    "color": "#FFB085"
+                  }
+                }
+              },
+              "ports": [
+                {
+                  "id": "root",
+                  "key": "root",
+                  "label": "root",
+                  "direction": "bidirectional",
+                  "dataType": "any",
+                  "angle": 270,
+                  "position": {
+                    "side": "top",
+                    "offset": 0.5
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "eventKey": "node.changed",
+                  "label": "Controller changed",
+                  "payloadContract": {
+                    "type": "object"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "root": {
+          "kind": "node-class",
+          "targetMode": "artifact",
+          "artifactKind": "node-class",
+          "defaultSurfaceId": "web",
+          "surfaces": [
+            {
+              "id": "detail",
+              "kind": "view",
+              "payload": "node.web.detail",
+              "portNodeId": "harness-controller-class-detail",
+              "viewNodeId": "harness-controller-class-detail"
+            },
+            {
+              "id": "summary",
+              "kind": "view",
+              "payload": "node.web.summary",
+              "portNodeId": "harness-controller-class-summary",
+              "viewNodeId": "harness-controller-class-summary"
+            },
+            {
+              "id": "icon",
+              "kind": "view",
+              "payload": "node.web.icon",
+              "portNodeId": "harness-controller-class-icon",
+              "viewNodeId": "harness-controller-class-icon"
+            }
+          ]
+        },
+        "membrane": {
+          "bounds": {
+            "x": -80,
+            "y": -50,
+            "width": 2800,
+            "height": 2300
+          }
+        }
+      },
+      "outputs": [
+        {
+          "key": "default-view",
+          "label": "default-view",
+          "type": "any"
+        },
+        {
+          "key": "summary-view",
+          "label": "summary-view",
+          "type": "any"
+        },
+        {
+          "key": "icon-view",
+          "label": "icon-view",
+          "type": "any"
+        },
+        {
+          "key": "glyph",
+          "label": "glyph",
+          "type": "any"
+        },
+        {
+          "key": "editor-view",
+          "label": "editor-view",
+          "type": "any"
+        }
+      ]
+    },
+    {
+      "id": "harness-controller-class-detail",
+      "type": "face",
+      "label": "Detail",
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "width": 710,
+      "height": 390,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.detail"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;padding:4.5cqw;background:#3A2418;color:#F0F7FF;border:1px solid #B8643A;border-radius:10px;display:flex;flex-direction:column;overflow:auto;font-family:system-ui'><div style='font:800 3.7cqw/1.2 system-ui;letter-spacing:.12em;color:#FFB085;border-bottom:1px solid #B8643A;padding-bottom:1.4cqw'>CONTROLLER</div><div style='display:flex;align-items:center;gap:3cqw;margin:2cqw 0;'><div style='flex:1;min-width:0;font:800 6.2cqw/1.07 system-ui;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden'>{{data.title || label}}</div><div style='width:18cqw;flex:none'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Controller'><rect x='3' y='3' width='114' height='114' rx='12' fill='#3A2418' stroke='#B8643A' stroke-width='2'/><g color='#FFB085'><path d='M30 60a30 30 0 0 1 52-20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 24v18H64' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M90 60a30 30 0 0 1-52 20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M38 96V78h18' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg></div></div><div style='margin:1.3cqw 0;'><div style='font:800 2.9cqw/1.15 system-ui;color:#FFB085;text-transform:uppercase;letter-spacing:.08em'>Retries per step</div><div style='font:500 3.3cqw/1.3 system-ui;color:#DCE8F2;white-space:pre-line;overflow-wrap:anywhere'>{{data.maxRetries}}</div></div><div style='margin:1.3cqw 0;'><div style='font:800 2.9cqw/1.15 system-ui;color:#FFB085;text-transform:uppercase;letter-spacing:.08em'>Step timeout (minutes)</div><div style='font:500 3.3cqw/1.3 system-ui;color:#DCE8F2;white-space:pre-line;overflow-wrap:anywhere'>{{data.stepTimeoutMinutes}}</div></div><div style='margin:1.3cqw 0;'><div style='font:800 2.9cqw/1.15 system-ui;color:#FFB085;text-transform:uppercase;letter-spacing:.08em'>When retries run out</div><div style='font:500 3.3cqw/1.3 system-ui;color:#DCE8F2;white-space:pre-line;overflow-wrap:anywhere'>{{data.onFailure}}</div></div><div style='margin:1.3cqw 0;'><div style='font:800 2.9cqw/1.15 system-ui;color:#FFB085;text-transform:uppercase;letter-spacing:.08em'>On a timeout</div><div style='font:500 3.3cqw/1.3 system-ui;color:#DCE8F2;white-space:pre-line;overflow-wrap:anywhere'>{{data.onTimeout}}</div></div><div style='margin:1.3cqw 0;'><div style='font:800 2.9cqw/1.15 system-ui;color:#FFB085;text-transform:uppercase;letter-spacing:.08em'>Checkpoint</div><div style='font:500 3.3cqw/1.3 system-ui;color:#DCE8F2;white-space:pre-line;overflow-wrap:anywhere'>{{data.checkpoint}}</div></div><div style='margin-top:auto;border-top:1px solid #B8643A;padding-top:1.3cqw;font:750 3.3cqw/1.2 system-ui;color:#FFB085'>AUTHORED · NOT AUTHORITY</div></div></div>"
+        },
+        "semanticLevel": "detail"
+      }
+    },
+    {
+      "id": "harness-controller-class-summary",
+      "type": "face",
+      "label": "Summary",
+      "position": {
+        "x": 1320,
+        "y": 0
+      },
+      "width": 480,
+      "height": 290,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.summary"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;padding:4.5cqw;background:#3A2418;color:#F0F7FF;border:1px solid #B8643A;border-radius:10px;display:flex;flex-direction:column;overflow:auto;font-family:system-ui'><div style='font:800 3.7cqw/1.2 system-ui;letter-spacing:.12em;color:#FFB085;border-bottom:1px solid #B8643A;padding-bottom:1.4cqw'>CONTROLLER</div><div style='display:flex;align-items:center;gap:3cqw;margin:2cqw 0;'><div style='flex:1;min-width:0;font:800 6.2cqw/1.07 system-ui;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden'>{{data.title || label}}</div><div style='width:18cqw;flex:none'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Controller'><rect x='3' y='3' width='114' height='114' rx='12' fill='#3A2418' stroke='#B8643A' stroke-width='2'/><g color='#FFB085'><path d='M30 60a30 30 0 0 1 52-20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 24v18H64' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M90 60a30 30 0 0 1-52 20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M38 96V78h18' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg></div></div><div style='margin:1.3cqw 0;'><div style='font:800 2.9cqw/1.15 system-ui;color:#FFB085;text-transform:uppercase;letter-spacing:.08em'>Retries per step</div><div style='font:500 3.3cqw/1.3 system-ui;color:#DCE8F2;white-space:pre-line;overflow-wrap:anywhere'>{{data.maxRetries}}</div></div><div style='margin-top:auto;border-top:1px solid #B8643A;padding-top:1.3cqw;font:750 3.3cqw/1.2 system-ui;color:#FFB085'>AUTHORED · NOT AUTHORITY</div></div></div>"
+        },
+        "semanticLevel": "summary"
+      }
+    },
+    {
+      "id": "harness-controller-class-icon",
+      "type": "face",
+      "label": "Icon",
+      "position": {
+        "x": 1880,
+        "y": 0
+      },
+      "width": 210,
+      "height": 140,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.icon"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;padding:4.5cqw;background:#3A2418;color:#F0F7FF;border:1px solid #B8643A;border-radius:10px;display:flex;flex-direction:column;overflow:auto;font-family:system-ui'><div style='font:800 3.7cqw/1.2 system-ui;letter-spacing:.12em;color:#FFB085;border-bottom:1px solid #B8643A;padding-bottom:1.4cqw'>CONTROLLER</div><div style='display:flex;align-items:center;gap:3cqw;margin:2cqw 0;'><div style='flex:1;min-width:0;font:800 8.8cqw/1.07 system-ui;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden'>{{data.title || label}}</div><div style='width:30cqw;flex:none'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Controller'><rect x='3' y='3' width='114' height='114' rx='12' fill='#3A2418' stroke='#B8643A' stroke-width='2'/><g color='#FFB085'><path d='M30 60a30 30 0 0 1 52-20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 24v18H64' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M90 60a30 30 0 0 1-52 20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M38 96V78h18' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg></div></div><div style='margin-top:auto;border-top:1px solid #B8643A;padding-top:1.3cqw;font:750 3.3cqw/1.2 system-ui;color:#FFB085'>AUTHORED · NOT AUTHORITY</div></div></div>"
+        },
+        "semanticLevel": "icon"
+      }
+    },
+    {
+      "id": "harness-controller-class-editor",
+      "type": "face",
+      "label": "Editor",
+      "position": {
+        "x": 540,
+        "y": 490
+      },
+      "width": 410,
+      "height": 280,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "view": {
+          "intent": "editor",
+          "payload": "editor.web"
+        },
+        "editor": {
+          "web": {
+            "fields": [
+              {
+                "key": "label",
+                "label": "Label",
+                "type": "text",
+                "path": "label"
+              },
+              {
+                "key": "title",
+                "label": "Title",
+                "type": "text",
+                "path": "data.title",
+                "placeholder": "Controller"
+              },
+              {
+                "key": "maxRetries",
+                "label": "Retries per step",
+                "type": "text",
+                "path": "data.maxRetries",
+                "placeholder": "2"
+              },
+              {
+                "key": "stepTimeoutMinutes",
+                "label": "Step timeout (minutes)",
+                "type": "text",
+                "path": "data.stepTimeoutMinutes",
+                "placeholder": "30"
+              },
+              {
+                "key": "onFailure",
+                "label": "When retries run out",
+                "type": "text",
+                "path": "data.onFailure",
+                "placeholder": "stop"
+              },
+              {
+                "key": "onTimeout",
+                "label": "On a timeout",
+                "type": "text",
+                "path": "data.onTimeout",
+                "placeholder": "retry"
+              },
+              {
+                "key": "checkpoint",
+                "label": "Checkpoint",
+                "type": "text",
+                "path": "data.checkpoint",
+                "placeholder": "at-gates"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-glyph",
+      "type": "glyph",
+      "label": "Glyph",
+      "position": {
+        "x": 2180,
+        "y": 0
+      },
+      "width": 160,
+      "height": 110,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "view": {
+          "payload": "node.web.glyph"
+        },
+        "glyph": {
+          "kind": "svg",
+          "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Controller'><rect x='3' y='3' width='114' height='114' rx='12' fill='#3A2418' stroke='#B8643A' stroke-width='2'/><g color='#FFB085'><path d='M30 60a30 30 0 0 1 52-20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 24v18H64' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M90 60a30 30 0 0 1-52 20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M38 96V78h18' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+          "color": "#FFB085"
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-landing",
+      "type": "content",
+      "label": "Controller",
+      "position": {
+        "x": 0,
+        "y": 490
+      },
+      "width": 470,
+      "height": 300,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "content": {
+          "kind": "markdown",
+          "value": "# Controller\n\nWhat happens when a step fails, stalls or finishes: retries, timeouts, checkpoints and the failure response. It decides; it runs nothing.\n\nFields: Title, Retries per step, Step timeout (minutes), When retries run out, On a timeout, Checkpoint."
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-environment",
+      "type": "face",
+      "label": "Environment",
+      "position": {
+        "x": 1040,
+        "y": 490
+      },
+      "width": 620,
+      "height": 330,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.environment"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='width:100%;height:100%;background:#101B29;background-image:linear-gradient(#29405755 1px,transparent 1px),linear-gradient(90deg,#29405755 1px,transparent 1px);background-size:32px 32px'></div>"
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-export",
+      "type": "export",
+      "label": "Controller · Export",
+      "position": {
+        "x": 1790,
+        "y": 490
+      },
+      "width": 480,
+      "height": 310,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-controller.node-class.node",
+          "resourceKind": "graph",
+          "scope": "focused-graph",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ],
+          "exposure": {
+            "nodeClasses": {
+              "mode": "allowlist",
+              "allowKeys": [
+                "harness-controller"
+              ]
+            },
+            "methods": {
+              "mode": "deny"
+            },
+            "views": {
+              "mode": "deny"
+            },
+            "edgeClasses": {
+              "mode": "deny"
+            },
+            "declarations": {
+              "mode": "deny"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-property-key",
+      "type": "property",
+      "label": "key",
+      "position": {
+        "x": 1300,
+        "y": 900
+      },
+      "width": 420,
+      "height": 260,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "name": "key",
+        "valueKind": "stored",
+        "valueType": "text",
+        "access": {
+          "read": true,
+          "write": true
+        },
+        "classRef": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+        "value": "harness-controller"
+      }
+    },
+    {
+      "id": "harness-controller-class-property-label",
+      "type": "property",
+      "label": "label",
+      "position": {
+        "x": 1670,
+        "y": 900
+      },
+      "width": 420,
+      "height": 260,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "name": "label",
+        "valueKind": "stored",
+        "valueType": "text",
+        "access": {
+          "read": true,
+          "write": true
+        },
+        "classRef": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+        "value": "Controller"
+      }
+    },
+    {
+      "id": "harness-controller-class-property-meaning",
+      "type": "property",
+      "label": "meaning",
+      "position": {
+        "x": 2040,
+        "y": 900
+      },
+      "width": 420,
+      "height": 260,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "name": "meaning",
+        "valueKind": "stored",
+        "valueType": "text",
+        "access": {
+          "read": true,
+          "write": true
+        },
+        "classRef": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+        "value": "What happens when a step fails, stalls or finishes: retries, timeouts, checkpoints and the failure response. It decides; it runs nothing."
+      }
+    },
+    {
+      "id": "harness-controller-class-property-width",
+      "type": "property",
+      "label": "width",
+      "position": {
+        "x": 1300,
+        "y": 1150
+      },
+      "width": 420,
+      "height": 260,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "name": "width",
+        "valueKind": "stored",
+        "valueType": "text",
+        "access": {
+          "read": true,
+          "write": true
+        },
+        "classRef": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+        "value": "700"
+      }
+    },
+    {
+      "id": "harness-controller-class-property-height",
+      "type": "property",
+      "label": "height",
+      "position": {
+        "x": 1670,
+        "y": 1150
+      },
+      "width": 420,
+      "height": 260,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "name": "height",
+        "valueKind": "stored",
+        "valueType": "text",
+        "access": {
+          "read": true,
+          "write": true
+        },
+        "classRef": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+        "value": "640"
+      }
+    },
+    {
+      "id": "harness-controller-class-property-glyph",
+      "type": "property",
+      "label": "glyph",
+      "position": {
+        "x": 2040,
+        "y": 1150
+      },
+      "width": 420,
+      "height": 260,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "name": "glyph",
+        "valueKind": "stored",
+        "valueType": "text",
+        "access": {
+          "read": true,
+          "write": true
+        },
+        "classRef": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+        "value": "SmartToy"
+      }
+    },
+    {
+      "id": "harness-controller-class-bridge-property",
+      "type": "import",
+      "label": "Property Class",
+      "position": {
+        "x": 2280,
+        "y": 1560
+      },
+      "width": 360,
+      "height": 120,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "bridge": {
+          "ref": "tlz://twilite.zone/library/edges/classes/property.node-class.node",
+          "resourceKind": "node-class",
+          "key": "property",
+          "scope": "focused-graph",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-bridge-field",
+      "type": "import",
+      "label": "Class Field Class",
+      "position": {
+        "x": 2280,
+        "y": 1720
+      },
+      "width": 360,
+      "height": 120,
+      "ports": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "bridge": {
+          "ref": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node",
+          "resourceKind": "node-class",
+          "key": "class-field-row",
+          "scope": "focused-graph",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "harness-controller-class-field-title",
+      "type": "class-field-row",
+      "label": "Title",
+      "position": {
+        "x": 80,
+        "y": 900
+      },
+      "width": 420,
+      "height": 320,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "name": "title",
+        "label": "Title",
+        "fieldType": "text",
+        "required": true,
+        "defaultValue": "Controller",
+        "options": "",
+        "description": "Title",
+        "presentation": {
+          "glyph": {
+            "kind": "icon",
+            "name": "DataObject"
+          }
+        },
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "classRef": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node"
+      }
+    },
+    {
+      "id": "harness-controller-class-field-maxRetries",
+      "type": "class-field-row",
+      "label": "Retries per step",
+      "position": {
+        "x": 560,
+        "y": 900
+      },
+      "width": 420,
+      "height": 320,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "name": "maxRetries",
+        "label": "Retries per step",
+        "fieldType": "text",
+        "required": false,
+        "defaultValue": "2",
+        "options": "",
+        "description": "Retries per step",
+        "presentation": {
+          "glyph": {
+            "kind": "icon",
+            "name": "DataObject"
+          }
+        },
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "classRef": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node"
+      }
+    },
+    {
+      "id": "harness-controller-class-field-stepTimeoutMinutes",
+      "type": "class-field-row",
+      "label": "Step timeout (minutes)",
+      "position": {
+        "x": 80,
+        "y": 1290
+      },
+      "width": 420,
+      "height": 320,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "name": "stepTimeoutMinutes",
+        "label": "Step timeout (minutes)",
+        "fieldType": "text",
+        "required": false,
+        "defaultValue": "30",
+        "options": "",
+        "description": "Step timeout (minutes)",
+        "presentation": {
+          "glyph": {
+            "kind": "icon",
+            "name": "DataObject"
+          }
+        },
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "classRef": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node"
+      }
+    },
+    {
+      "id": "harness-controller-class-field-onFailure",
+      "type": "class-field-row",
+      "label": "When retries run out",
+      "position": {
+        "x": 560,
+        "y": 1290
+      },
+      "width": 420,
+      "height": 320,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "name": "onFailure",
+        "label": "When retries run out",
+        "fieldType": "text",
+        "required": false,
+        "defaultValue": "stop",
+        "options": "",
+        "description": "When retries run out",
+        "presentation": {
+          "glyph": {
+            "kind": "icon",
+            "name": "DataObject"
+          }
+        },
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "classRef": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node"
+      }
+    },
+    {
+      "id": "harness-controller-class-field-onTimeout",
+      "type": "class-field-row",
+      "label": "On a timeout",
+      "position": {
+        "x": 80,
+        "y": 1680
+      },
+      "width": 420,
+      "height": 320,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "name": "onTimeout",
+        "label": "On a timeout",
+        "fieldType": "text",
+        "required": false,
+        "defaultValue": "retry",
+        "options": "",
+        "description": "On a timeout",
+        "presentation": {
+          "glyph": {
+            "kind": "icon",
+            "name": "DataObject"
+          }
+        },
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "classRef": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node"
+      }
+    },
+    {
+      "id": "harness-controller-class-field-checkpoint",
+      "type": "class-field-row",
+      "label": "Checkpoint",
+      "position": {
+        "x": 560,
+        "y": 1680
+      },
+      "width": 420,
+      "height": 320,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "name": "checkpoint",
+        "label": "Checkpoint",
+        "fieldType": "text",
+        "required": false,
+        "defaultValue": "at-gates",
+        "options": "",
+        "description": "Checkpoint",
+        "presentation": {
+          "glyph": {
+            "kind": "icon",
+            "name": "DataObject"
+          }
+        },
+        "identity": {
+          "graphId": "harness-controller-class"
+        },
+        "classRef": "tlz://twilite.zone/library/templates/node-class-template/classes/nodes/class-field-row.node-class.node"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "harness-controller-class-surface",
+      "type": "surface",
+      "source": "harness-controller-class-declaration",
+      "target": "harness-controller-class-detail",
+      "sourcePort": "surfaces",
+      "targetPort": "root",
+      "data": {}
+    },
+    {
+      "id": "harness-controller-class-detail-summary",
+      "type": "next-face",
+      "source": "harness-controller-class-detail",
+      "target": "harness-controller-class-summary",
+      "sourcePort": "sequence-out",
+      "targetPort": "sequence-in",
+      "data": {}
+    },
+    {
+      "id": "harness-controller-class-summary-icon",
+      "type": "next-face",
+      "source": "harness-controller-class-summary",
+      "target": "harness-controller-class-icon",
+      "sourcePort": "sequence-out",
+      "targetPort": "sequence-in",
+      "data": {}
+    },
+    {
+      "id": "harness-controller-class-icon-glyph",
+      "type": "next-face",
+      "source": "harness-controller-class-icon",
+      "target": "harness-controller-class-glyph",
+      "sourcePort": "sequence-out",
+      "targetPort": "root",
+      "data": {}
+    },
+    {
+      "id": "harness-controller-class-ground",
+      "type": "ground",
+      "source": "harness-controller-class-declaration",
+      "target": "harness-controller-class-landing",
+      "sourcePort": "ground",
+      "targetPort": "root",
+      "data": {}
+    },
+    {
+      "id": "harness-controller-class-environment",
+      "type": "environment",
+      "source": "harness-controller-class-declaration",
+      "target": "harness-controller-class-environment",
+      "sourcePort": "environment",
+      "targetPort": "root",
+      "data": {}
+    }
+  ],
+  "groups": [],
+  "scripts": []
+}
