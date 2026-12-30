@@ -1,0 +1,1216 @@
+{
+  "fileVersion": "2.0",
+  "metadata": {
+    "created": "2026-12-30",
+    "modified": "2026-12-30",
+    "author": "Twilite",
+    "tags": [
+      "agent-harness",
+      "release-notes",
+      "demo"
+    ]
+  },
+  "settings": {},
+  "nodes": [
+    {
+      "id": "release-notes-harness-demo-welcome",
+      "type": "content",
+      "label": "Start here",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 1500,
+      "height": 430,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-welcome"
+        },
+        "content": {
+          "kind": "markdown",
+          "value": "# Release Notes Harness (demo)\n\nThe first working instance of the Agent Harness, on the real release notes workflow. The workflow says **what** to do in nine steps; this harness says **how it is run**: how often a step may be retried, what happens when a check fails, who must decide, and what is remembered.\n\n**Try it:** run the Method **Start a run** to read the workflow and build a fresh run record. Run **Controller next action** to see what to do next from the example record: it is waiting at the first owner gate.\n\nThe owner approves entries and the final publish. The harness never approves, never publishes, and never retries an owner gate.\n\nThe live run record belongs in the private review queue's journal. The record here is an example."
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-agent",
+      "type": "portal",
+      "label": "Release Notes Agent",
+      "position": {
+        "x": 0,
+        "y": 500
+      },
+      "width": 700,
+      "height": 380,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-agent"
+        },
+        "sourceRef": "github://mikemartinez1974/public/graphs/release-notes-agent-demo/root.node",
+        "target": {
+          "ref": "github://mikemartinez1974/public/graphs/release-notes-agent-demo/root.node",
+          "endpoint": "github://mikemartinez1974/public/graphs/release-notes-agent-demo/root.node:root",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Release Notes Agent"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "security": "prompt",
+        "visibilityRole": "browser"
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-harness",
+      "type": "agent-harness",
+      "label": "Release notes harness",
+      "position": {
+        "x": 760,
+        "y": 500
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-harness"
+        },
+        "title": "Release notes harness",
+        "goal": "Publish one release the owner has approved, and nothing else.",
+        "owner": "The release owner",
+        "status": "rehearsal",
+        "mode": "interactive",
+        "workflowRef": "tlz://twilite.zone/products/twilite/project/release-notes-workflow/root.node",
+        "runRecordRef": "The review queue's journal (github://mikemartinez1974/work/bench/release-notes-review/root.node)",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/agent-harness.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Agent Harness'><rect x='3' y='3' width='114' height='114' rx='12' fill='#112B3C' stroke='#397D8E' stroke-width='2'/><g color='#72F0E5'><circle cx='60' cy='60' r='30' fill='none' stroke='currentColor' stroke-width='5'/><circle cx='60' cy='60' r='10' fill='currentColor' opacity='.3'/><path d='M60 14v16M60 90v16M14 60h16M90 60h16' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "color": "#72F0E5"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-workflow",
+      "type": "portal",
+      "label": "Release notes workflow",
+      "position": {
+        "x": 1520,
+        "y": 500
+      },
+      "width": 700,
+      "height": 380,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-workflow"
+        },
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/release-notes-workflow/root.node",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/release-notes-workflow/root.node",
+          "endpoint": "tlz://twilite.zone/products/twilite/project/release-notes-workflow/root.node:root",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Release notes workflow"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "security": "prompt",
+        "visibilityRole": "browser"
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-model",
+      "type": "harness-model",
+      "label": "Model policy",
+      "position": {
+        "x": 0,
+        "y": 1550
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-model"
+        },
+        "title": "Model policy",
+        "model": "The host selects the model",
+        "fallback": "Ask the owner before switching models",
+        "stepBudget": "20",
+        "tokenBudget": "Set by the host",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-model.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Model Policy'><rect x='3' y='3' width='114' height='114' rx='12' fill='#29263E' stroke='#7767A4' stroke-width='2'/><g color='#D5BCFF'><path d='M60 18 98 60 60 102 22 60Z' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='60' cy='60' r='9' fill='currentColor'/></g></svg>",
+            "color": "#D5BCFF"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-guardrails",
+      "type": "harness-guardrails",
+      "label": "Guardrails",
+      "position": {
+        "x": 760,
+        "y": 1550
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-guardrails"
+        },
+        "title": "Guardrails",
+        "allow": "Read the product repositories and the review queue. Edit the private review queue. Make private drafts and print their digests.",
+        "ask": "Any public write: the publish step and the close-out step, each only after the owner gate before it.",
+        "block": "Commit, push or publish the repository. Infer approval. Copy review notes or private fields into a public page. Touch secrets.",
+        "source": "The workflow's own authority levels (read-only, private-draft, approved-write, record-only) and the Release Notes Agent's contract.",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-guardrails.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Guardrails'><rect x='3' y='3' width='114' height='114' rx='12' fill='#33291F' stroke='#936F3F' stroke-width='2'/><g color='#FFD08A'><path d=\"M60 15 96 30v32c0 24-36 43-36 43S24 86 24 62V30Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><path d=\"M45 48v27M75 48v27M45 61h30\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/></g></svg>",
+            "color": "#FFD08A"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-controller",
+      "type": "harness-controller",
+      "label": "Controller",
+      "position": {
+        "x": 1520,
+        "y": 1550
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-controller"
+        },
+        "title": "Controller",
+        "maxRetries": "1",
+        "stepTimeoutMinutes": "20",
+        "onFailure": "stop",
+        "onTimeout": "stop",
+        "checkpoint": "at-gates",
+        "gateFailure": "restart",
+        "maxRestarts": "1",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-controller.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Controller'><rect x='3' y='3' width='114' height='114' rx='12' fill='#3A2418' stroke='#B8643A' stroke-width='2'/><g color='#FFB085'><path d='M30 60a30 30 0 0 1 52-20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 24v18H64' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M90 60a30 30 0 0 1-52 20' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M38 96V78h18' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "color": "#FFB085"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-check",
+      "type": "harness-check",
+      "label": "Evidence checks",
+      "position": {
+        "x": 0,
+        "y": 2600
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-check"
+        },
+        "title": "Evidence checks",
+        "evidence": "Entries gate: each entry is approved, deferred or excluded, with no review wording inside a summary. Live check: the live commit header, the fetched canon file, and a behaviour check on twilite.zone. Publish gate: a fresh \"publish <releaseId>\" message and an unchanged draft digest.",
+        "passWhen": "Every required evidence item is shown, and the owner has decided at each owner gate.",
+        "onFail": "A failed live check goes back to that check once, after the owner fixes or defers the entries. An owner gate that is not passed stops the run.",
+        "gateRef": "entries, verify, approve",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-check.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Evidence Check'><rect x='3' y='3' width='114' height='114' rx='12' fill='#12301F' stroke='#3E8A5A' stroke-width='2'/><g color='#8DF0B3'><rect x='24' y='24' width='72' height='72' rx='8' fill='none' stroke='currentColor' stroke-width='5'/><path d='M42 62l13 13 25-28' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "color": "#8DF0B3"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-memory",
+      "type": "harness-memory",
+      "label": "Memory and checkpoints",
+      "position": {
+        "x": 760,
+        "y": 2600
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-memory"
+        },
+        "title": "Memory and checkpoints",
+        "checkpointRef": "The review queue's checkpoints (github://mikemartinez1974/work/bench/release-notes-review/root.node)",
+        "keeps": "Which entries are approved, deferred or excluded; the draft digest; each step's attempts and result.",
+        "neverKeeps": "Secrets, private review notes in any public page, or anything the run was not authorized to read.",
+        "runRecordRef": "The review queue's journal, appended even when a run stops early",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-memory.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Memory'><rect x='3' y='3' width='114' height='114' rx='12' fill='#1B2A44' stroke='#4F74B0' stroke-width='2'/><g color='#A9C8FF'><ellipse cx='60' cy='32' rx='30' ry='12' fill='none' stroke='currentColor' stroke-width='5'/><path d='M30 32v56c0 7 13 12 30 12s30-5 30-12V32' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M30 60c0 7 13 12 30 12s30-5 30-12' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "color": "#A9C8FF"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-improvement",
+      "type": "harness-improvement",
+      "label": "Fix the step numbers",
+      "position": {
+        "x": 1520,
+        "y": 2600
+      },
+      "width": 700,
+      "height": 930,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-improvement"
+        },
+        "title": "Fix the step numbers",
+        "observation": "Starting a run from this harness showed that the workflow's step labels repeat numbers: two steps are labelled 05 and two are labelled 06, and the check's failure text says \"start again from step 04\", which is the check itself.",
+        "proposedChange": "Renumber the labels 01 to 09 in order, so every \"start again from step N\" names exactly one step.",
+        "target": "The release notes workflow, step labels",
+        "status": "proposed",
+        "approval": "Needs owner approval",
+        "classRef": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-improvement.node-class.node",
+        "presentation": {
+          "glyph": {
+            "kind": "svg",
+            "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Improvement Proposal'><rect x='3' y='3' width='114' height='114' rx='12' fill='#36202F' stroke='#A0507E' stroke-width='2'/><g color='#FFB3DC'><path d='M30 90h60M40 72l20-20 20 20M60 52V22' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "color": "#FFB3DC"
+          }
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-run-record",
+      "type": "content",
+      "label": "Example run record",
+      "position": {
+        "x": 0,
+        "y": 3650
+      },
+      "width": 700,
+      "height": 900,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-run-record"
+        },
+        "runRecord": true,
+        "content": {
+          "kind": "json",
+          "value": "{\n  \"runId\": \"example-rehearsal\",\n  \"status\": \"running\",\n  \"restarts\": 0,\n  \"steps\": [\n    {\n      \"id\": \"start\",\n      \"title\": \"01 · Manual request\",\n      \"kind\": \"step\",\n      \"status\": \"passed\",\n      \"attempts\": 1,\n      \"retryable\": false\n    },\n    {\n      \"id\": \"collect\",\n      \"title\": \"02 · Review candidates\",\n      \"kind\": \"step\",\n      \"status\": \"passed\",\n      \"attempts\": 1,\n      \"retryable\": false\n    },\n    {\n      \"id\": \"entries\",\n      \"title\": \"05 · Owner approval gate\",\n      \"kind\": \"gate\",\n      \"status\": \"waiting-owner\",\n      \"attempts\": 0,\n      \"owner\": true,\n      \"retryable\": false\n    },\n    {\n      \"id\": \"act\",\n      \"title\": \"03 · Assemble a private draft\",\n      \"kind\": \"step\",\n      \"status\": \"pending\",\n      \"attempts\": 0,\n      \"retryable\": false\n    },\n    {\n      \"id\": \"verify\",\n      \"title\": \"04 · Verify each entry\",\n      \"kind\": \"gate\",\n      \"status\": \"pending\",\n      \"attempts\": 0,\n      \"retryable\": false,\n      \"restartFrom\": \"verify\"\n    },\n    {\n      \"id\": \"approve\",\n      \"title\": \"05 · Owner approval gate\",\n      \"kind\": \"gate\",\n      \"status\": \"pending\",\n      \"attempts\": 0,\n      \"owner\": true,\n      \"retryable\": false\n    },\n    {\n      \"id\": \"commit\",\n      \"title\": \"06 · Publish operation (disabled)\",\n      \"kind\": \"step\",\n      \"status\": \"pending\",\n      \"attempts\": 0,\n      \"retryable\": true\n    },\n    {\n      \"id\": \"close\",\n      \"title\": \"06 · Publish operation (disabled)\",\n      \"kind\": \"step\",\n      \"status\": \"pending\",\n      \"attempts\": 0,\n      \"retryable\": true\n    },\n    {\n      \"id\": \"record\",\n      \"title\": \"07 · Record what happened\",\n      \"kind\": \"step\",\n      \"status\": \"pending\",\n      \"attempts\": 0,\n      \"retryable\": false\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-root",
+      "type": "root",
+      "label": "Release Notes Harness",
+      "position": {
+        "x": 0,
+        "y": 4830
+      },
+      "width": 400,
+      "height": 300,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-root",
+          "name": "Release Notes Harness (demo)",
+          "description": "The first working instance of the Agent Harness: the Release Notes Agent, the nine-step release notes workflow, and the rules for running them together. A demo; it runs nothing and publishes nothing.",
+          "version": "0.1.0"
+        },
+        "intent": {
+          "kind": "graph",
+          "scope": "private"
+        },
+        "document": {
+          "url": "github://mikemartinez1974/public/graphs/release-notes-harness-demo/root.node"
+        },
+        "root": {
+          "kind": "graph",
+          "defaultSurfaceId": "default"
+        },
+        "events": [
+          {
+            "eventKey": "graph.changed",
+            "label": "Graph changed",
+            "payloadContract": {
+              "type": "object"
+            }
+          }
+        ],
+        "settings": {},
+        "membrane": {
+          "bounds": {
+            "x": -80,
+            "y": -80,
+            "width": 2880,
+            "height": 6250
+          }
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-detail",
+      "type": "face",
+      "label": "Release Notes Harness · detail",
+      "position": {
+        "x": 460,
+        "y": 4830
+      },
+      "width": 780,
+      "height": 520,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo"
+        },
+        "semanticLevel": "detail",
+        "view": {
+          "intent": "node",
+          "payload": "node.web.detail"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;padding:4.5cqw;background:#112B3C;color:#F0F7FF;border:1px solid #397D8E;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;font-family:system-ui'><div style='font:800 3.4cqw/1.2 system-ui;letter-spacing:.12em;color:#72F0E5;border-bottom:1px solid #397D8E;padding-bottom:1.4cqw'>AGENT HARNESS TEMPLATE</div><div style='display:flex;align-items:center;gap:3cqw;margin:2cqw 0'><div style='flex:1;min-width:0;font:800 5.2cqw/1.07 system-ui'>An agent, a workflow, and how a run goes</div><div style='width:16cqw;flex:none'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Release Notes Harness'><rect x='3' y='3' width='114' height='114' rx='12' fill='#112B3C' stroke='#397D8E' stroke-width='2'/><g color='#72F0E5'><circle cx='60' cy='60' r='30' fill='none' stroke='currentColor' stroke-width='5'/><circle cx='60' cy='60' r='10' fill='currentColor' opacity='.3'/><path d='M60 14v16M60 90v16M14 60h16M90 60h16' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg></div></div><div style='font:500 3.1cqw/1.4 system-ui;color:#DCE8F2'><div style='margin:.6cqw 0'>Agent: the Release Notes Agent</div><div style='margin:.6cqw 0'>Workflow: the release notes workflow, nine steps</div><div style='margin:.6cqw 0'>Model policy: the host picks; 20 steps at most</div><div style='margin:.6cqw 0'>Guardrails: read and draft; ask before anything public</div><div style='margin:.6cqw 0'>Controller: one retry on two steps; owner gates never retried</div><div style='margin:.6cqw 0'>Live evidence, the review queue journal, and one improvement proposal</div></div><div style='margin-top:auto;border-top:1px solid #397D8E;padding-top:1.3cqw;font:750 3cqw/1.2 system-ui;color:#72F0E5'>DEFINITION ONLY · HOST AVAILABILITY AND AUTHORIZATION UNVERIFIED</div></div></div>"
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any"
+        },
+        {
+          "id": "sequence-in",
+          "key": "sequence-in",
+          "label": "sequence-in",
+          "direction": "input",
+          "dataType": "any"
+        },
+        {
+          "id": "sequence-out",
+          "key": "sequence-out",
+          "label": "sequence-out",
+          "direction": "output",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-summary",
+      "type": "face",
+      "label": "Release Notes Harness · summary",
+      "position": {
+        "x": 1280,
+        "y": 4830
+      },
+      "width": 430,
+      "height": 287,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo"
+        },
+        "semanticLevel": "summary",
+        "view": {
+          "intent": "node",
+          "payload": "node.web.summary"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;padding:4.5cqw;background:#112B3C;color:#F0F7FF;border:1px solid #397D8E;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;font-family:system-ui'><div style='font:800 3.4cqw/1.2 system-ui;letter-spacing:.12em;color:#72F0E5;border-bottom:1px solid #397D8E;padding-bottom:1.4cqw'>AGENT HARNESS TEMPLATE</div><div style='display:flex;align-items:center;gap:3cqw;margin:2cqw 0'><div style='flex:1;min-width:0;font:800 5.2cqw/1.07 system-ui'>An agent, a workflow, and how a run goes</div><div style='width:16cqw;flex:none'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Release Notes Harness'><rect x='3' y='3' width='114' height='114' rx='12' fill='#112B3C' stroke='#397D8E' stroke-width='2'/><g color='#72F0E5'><circle cx='60' cy='60' r='30' fill='none' stroke='currentColor' stroke-width='5'/><circle cx='60' cy='60' r='10' fill='currentColor' opacity='.3'/><path d='M60 14v16M60 90v16M14 60h16M90 60h16' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg></div></div><div style='margin-top:auto;border-top:1px solid #397D8E;padding-top:1.3cqw;font:750 3cqw/1.2 system-ui;color:#72F0E5'>DEFINITION ONLY · HOST AVAILABILITY AND AUTHORIZATION UNVERIFIED</div></div></div>"
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any"
+        },
+        {
+          "id": "sequence-in",
+          "key": "sequence-in",
+          "label": "sequence-in",
+          "direction": "input",
+          "dataType": "any"
+        },
+        {
+          "id": "sequence-out",
+          "key": "sequence-out",
+          "label": "sequence-out",
+          "direction": "output",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-icon",
+      "type": "face",
+      "label": "Release Notes Harness · icon",
+      "position": {
+        "x": 1800,
+        "y": 4830
+      },
+      "width": 180,
+      "height": 120,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo"
+        },
+        "semanticLevel": "icon",
+        "view": {
+          "intent": "node",
+          "payload": "node.web.icon"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='width:100%;height:100%;box-sizing:border-box;padding:6%;background:#112B3C;border:1px solid #397D8E;border-radius:8px;display:flex;align-items:center;justify-content:center'><div style='width:70%'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Release Notes Harness'><rect x='3' y='3' width='114' height='114' rx='12' fill='#112B3C' stroke='#397D8E' stroke-width='2'/><g color='#72F0E5'><circle cx='60' cy='60' r='30' fill='none' stroke='currentColor' stroke-width='5'/><circle cx='60' cy='60' r='10' fill='currentColor' opacity='.3'/><path d='M60 14v16M60 90v16M14 60h16M90 60h16' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg></div></div>"
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any"
+        },
+        {
+          "id": "sequence-in",
+          "key": "sequence-in",
+          "label": "sequence-in",
+          "direction": "input",
+          "dataType": "any"
+        },
+        {
+          "id": "sequence-out",
+          "key": "sequence-out",
+          "label": "sequence-out",
+          "direction": "output",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-glyph",
+      "type": "glyph",
+      "label": "Identity glyph",
+      "position": {
+        "x": 2100,
+        "y": 4830
+      },
+      "width": 160,
+      "height": 120,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo"
+        },
+        "glyph": {
+          "kind": "svg",
+          "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Release Notes Harness'><rect x='3' y='3' width='114' height='114' rx='12' fill='#112B3C' stroke='#397D8E' stroke-width='2'/><g color='#72F0E5'><circle cx='60' cy='60' r='30' fill='none' stroke='currentColor' stroke-width='5'/><circle cx='60' cy='60' r='10' fill='currentColor' opacity='.3'/><path d='M60 14v16M60 90v16M14 60h16M90 60h16' fill='none' stroke='currentColor' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+          "color": "#72F0E5"
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-env",
+      "type": "face",
+      "label": "Harness environment",
+      "position": {
+        "x": 2400,
+        "y": 4830
+      },
+      "width": 320,
+      "height": 240,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-env"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.environment",
+          "fit": "window"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='width:100%;height:100%;box-sizing:border-box;border:2px solid #32546C;background:radial-gradient(ellipse at 38% 0%,#213A50,#101B29 70%);background-image:linear-gradient(#39587526 1px,transparent 1px),linear-gradient(90deg,#39587526 1px,transparent 1px),radial-gradient(ellipse at 38% 0%,#213A50,#101B29 70%);background-size:32px 32px,32px 32px,100% 100%;pointer-events:none'></div>"
+        }
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "release-notes-harness-demo-import-agent-harness",
+      "type": "import",
+      "label": "agent-harness",
+      "position": {
+        "x": 0,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-agent-harness"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/agent-harness.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "agent-harness",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-import-harness-model",
+      "type": "import",
+      "label": "harness-model",
+      "position": {
+        "x": 340,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-harness-model"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-model.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "harness-model",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-import-harness-guardrails",
+      "type": "import",
+      "label": "harness-guardrails",
+      "position": {
+        "x": 680,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-harness-guardrails"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-guardrails.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "harness-guardrails",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-import-harness-controller",
+      "type": "import",
+      "label": "harness-controller",
+      "position": {
+        "x": 1020,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-harness-controller"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-controller.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "harness-controller",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-import-harness-check",
+      "type": "import",
+      "label": "harness-check",
+      "position": {
+        "x": 1360,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-harness-check"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-check.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "harness-check",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-import-harness-memory",
+      "type": "import",
+      "label": "harness-memory",
+      "position": {
+        "x": 1700,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-harness-memory"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-memory.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "harness-memory",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-import-harness-improvement",
+      "type": "import",
+      "label": "harness-improvement",
+      "position": {
+        "x": 2040,
+        "y": 5570
+      },
+      "width": 320,
+      "height": 180,
+      "visible": true,
+      "showLabel": false,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-import-harness-improvement"
+        },
+        "bridge": {
+          "ref": "github://mikemartinez1974/public/graphs/agent-harness-template-demo/classes/harness-improvement.node-class.node",
+          "resourceKind": "node-class",
+          "scope": "focused-graph",
+          "key": "harness-improvement",
+          "grants": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-controller-method",
+      "type": "method",
+      "label": "Controller next action",
+      "position": {
+        "x": 640,
+        "y": 5830
+      },
+      "width": 560,
+      "height": 260,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-controller-method"
+        },
+        "scriptName": "Controller next action v1",
+        "parameters": [],
+        "source": "// Controller next action v1. Runs against the harness graph. Read-only: it returns a decision, never an effect.\nconst clean = (v) => String(v == null ? '' : v).trim();\nconst num = (v, d) => { const n = Number(clean(v)); return clean(v) !== '' && Number.isFinite(n) && n >= 0 ? n : d; };\nconst nodes = await api.getNodes();\nconst errors = [];\nconst only = (type) => {\n  const found = nodes.filter((n) => clean(n.type) === type);\n  if (found.length !== 1) errors.push({ code: type.toUpperCase().split('-').join('_') + '_COUNT', message: 'Exactly one ' + type + ' is required, found ' + found.length });\n  return found[0] || null;\n};\nconst controller = only('harness-controller');\nconst model = only('harness-model');\nconst recordNode = nodes.find((n) => n && n.data && n.data.runRecord === true) || null;\nif (!recordNode) errors.push({ code: 'RUN_RECORD_MISSING', message: 'A run record node (data.runRecord = true) is required' });\nlet record = null;\nif (recordNode) {\n  try { record = JSON.parse(clean(recordNode.data && recordNode.data.content && recordNode.data.content.value)); } catch (e) { errors.push({ code: 'RUN_RECORD_NOT_JSON', message: 'The run record is not valid JSON' }); }\n}\nconst steps = record && Array.isArray(record.steps) ? record.steps : [];\nif (record && !steps.length) errors.push({ code: 'RUN_RECORD_NO_STEPS', message: 'The run record lists no steps' });\nconst seen = new Set();\nfor (const s of steps) {\n  if (!clean(s && s.id)) errors.push({ code: 'STEP_WITHOUT_ID', message: 'Every step needs an id' });\n  else if (seen.has(clean(s.id))) errors.push({ code: 'STEP_ID_DUPLICATE', message: 'Duplicate step id ' + clean(s.id) });\n  else seen.add(clean(s.id));\n}\nconst settings = {\n  maxRetries: num(controller && controller.data && controller.data.maxRetries, 2),\n  stepTimeoutMinutes: num(controller && controller.data && controller.data.stepTimeoutMinutes, 30),\n  onFailure: clean(controller && controller.data && controller.data.onFailure) || 'stop',\n  onTimeout: clean(controller && controller.data && controller.data.onTimeout) || 'retry',\n  checkpoint: clean(controller && controller.data && controller.data.checkpoint) || 'at-gates',\n  gateFailure: clean(controller && controller.data && controller.data.gateFailure) || 'stop',\n  maxRestarts: num(controller && controller.data && controller.data.maxRestarts, 1),\n  stepBudget: num(model && model.data && model.data.stepBudget, 0)\n};\nconst answer = (action, step, reason, extra) => Object.assign({\n  contractVersion: '1.0.0',\n  runId: clean(record && record.runId),\n  action: action,\n  stepId: step ? clean(step.id) : null,\n  reason: reason,\n  settings: settings,\n  errors: errors,\n  executionAuthority: 'none (the host and owner must separately authorize every operation)',\n  behavior: 'read-only decision from the controller settings and the run record; runs nothing and writes nothing'\n}, extra || {});\nif (errors.length) return answer('invalid', null, 'The harness or its run record is not valid; fix the errors first');\nconst finished = (s) => clean(s.status) === 'passed' || clean(s.status) === 'skipped';\nconst terminal = ['done', 'stopped', 'blocked'].indexOf(clean(record.status)) >= 0;\nif (terminal) return answer('record-run', null, 'The run is ' + clean(record.status) + '; record it separately and change nothing else');\nconst attemptsAll = steps.reduce((sum, s) => sum + num(s.attempts, 0), 0);\nconst step = steps.find((s) => !finished(s));\nif (!step) return answer('record-run', null, 'Every step has passed or been skipped; record the run');\nif (settings.stepBudget > 0 && attemptsAll >= settings.stepBudget) return answer('stop-and-record', step, 'The step budget of ' + settings.stepBudget + ' is used up', { attemptsUsed: attemptsAll });\nconst attempts = num(step.attempts, 0);\nconst timedOut = clean(step.status) === 'running' && settings.stepTimeoutMinutes > 0 && num(step.elapsedMinutes, 0) > settings.stepTimeoutMinutes;\nconst status = timedOut ? 'timed-out' : (clean(step.status) || 'pending');\nconst isGate = clean(step.kind) === 'gate';\nconst ownerStep = isGate && step.owner === true;\nconst checkpointFirst = settings.checkpoint === 'after-each-step' || (settings.checkpoint === 'at-gates' && isGate);\nconst known = ['pending', 'running', 'waiting-owner', 'failed', 'timed-out'];\nif (known.indexOf(status) < 0) return answer('invalid', step, 'Unknown status \"' + status + '\" on step ' + clean(step.id), { errors: errors.concat([{ code: 'STEP_STATUS_UNKNOWN', message: 'Unknown status ' + status }]) });\nif (status === 'pending') {\n  if (ownerStep) return answer('ask-owner', step, 'This gate needs the owner; a saved decision is not permission', { checkpointFirst: checkpointFirst });\n  return answer('run-step', step, isGate ? 'Check the evidence for this gate' : 'Do this step', { checkpointFirst: checkpointFirst, attempt: attempts + 1 });\n}\nif (status === 'running') return answer('wait', step, 'The step is running (' + num(step.elapsedMinutes, 0) + ' of ' + settings.stepTimeoutMinutes + ' minutes)');\nif (status === 'waiting-owner') return answer('wait-for-owner', step, 'Waiting for the owner; do not proceed or treat silence as approval');\nif (status === 'timed-out' && settings.onTimeout === 'stop') return answer('stop-and-record', step, 'The step timed out and the controller stops on a timeout');\nif (ownerStep) return answer('stop-and-record', step, 'An owner gate that fails is never retried or skipped; stop and tell the owner');\nif (isGate && settings.gateFailure === 'restart' && clean(step.restartFrom)) {\n  const from = steps.findIndex((s) => clean(s.id) === clean(step.restartFrom));\n  const here = steps.indexOf(step);\n  if (from < 0 || from > here) return answer('invalid', step, 'restartFrom names no step at or before this one', { errors: errors.concat([{ code: 'RESTART_FROM_UNKNOWN', message: 'restartFrom ' + clean(step.restartFrom) + ' is not this step or an earlier one' }]) });\n  const restarts = num(record.restarts, 0);\n  if (restarts >= settings.maxRestarts) return answer('stop-and-record', step, 'The run has already restarted ' + restarts + ' time(s); stop and record');\n  return answer('restart-from-step', steps[from], 'The gate failed; start again from ' + clean(step.restartFrom), { resets: steps.slice(from, here + 1).map((s) => clean(s.id)), restart: restarts + 1, checkpointFirst: true });\n}\nif (step.retryable !== false && attempts <= settings.maxRetries) return answer('retry-step', step, 'The step ' + (status === 'timed-out' ? 'timed out' : 'failed') + '; retry ' + attempts + ' of ' + settings.maxRetries, { attempt: attempts + 1, retriesLeft: settings.maxRetries - attempts, checkpointFirst: checkpointFirst });\nif (settings.onFailure === 'escalate') return answer('ask-owner', step, 'Retries are used up; the owner decides');\nif (settings.onFailure === 'skip-optional' && step.optional === true) return answer('skip-step', step, 'Retries are used up and the step is optional');\nreturn answer('stop-and-record', step, 'Retries are used up; stop and record the failure');\n",
+        "allowMutations": false,
+        "dryRun": true,
+        "effects": []
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-start-run-method",
+      "type": "method",
+      "label": "Start a run",
+      "position": {
+        "x": 1280,
+        "y": 5830
+      },
+      "width": 560,
+      "height": 260,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "release-notes-harness-demo",
+          "nodeId": "release-notes-harness-demo-start-run-method"
+        },
+        "scriptName": "Start a run v1",
+        "parameters": [],
+        "source": "// Start a run v1. Runs against the harness graph. Read-only: it returns a fresh run record and never writes one.\nconst clean = (v) => String(v == null ? '' : v).trim();\nconst nodes = await api.getNodes();\nconst errors = [];\nconst warnings = [];\nconst harnesses = nodes.filter((n) => clean(n.type) === 'agent-harness');\nif (harnesses.length !== 1) errors.push({ code: 'AGENT_HARNESS_COUNT', message: 'Exactly one agent-harness is required, found ' + harnesses.length });\nconst harness = harnesses[0] || null;\nconst ref = clean(harness && harness.data && harness.data.workflowRef);\nif (harness && !ref) errors.push({ code: 'WORKFLOW_REF_MISSING', message: 'The harness names no workflow (workflowRef)' });\nlet wf = null;\nif (ref) {\n  try { wf = await api.readGraph(ref); } catch (e) { errors.push({ code: 'WORKFLOW_UNREADABLE', message: 'Could not read ' + ref }); }\n}\nconst wnodes = wf && Array.isArray(wf.nodes) ? wf.nodes : [];\nconst wedges = wf && Array.isArray(wf.edges) ? wf.edges : [];\nconst workflows = wnodes.filter((n) => clean(n.type) === 'workflow');\nif (wf && workflows.length !== 1) errors.push({ code: 'WORKFLOW_COUNT', message: 'Exactly one workflow is required, found ' + workflows.length });\nconst workflow = workflows[0] || null;\nconst byId = new Map(wnodes.map((n) => [n.id, n]));\nconst next = new Map();\nfor (const e of wedges) {\n  if (clean(e.type) === 'workflow.next' || clean(e.data && e.data.edgeClassKey) === 'workflow.next') next.set(e.source, e.target);\n}\nconst order = [];\nlet cursor = clean(workflow && workflow.data && workflow.data.startStepId);\nconst seen = new Set();\nwhile (cursor && !seen.has(cursor)) {\n  seen.add(cursor);\n  const n = byId.get(cursor);\n  if (!n) { errors.push({ code: 'STEP_MISSING', message: 'No step ' + cursor }); break; }\n  order.push(n);\n  cursor = next.get(cursor);\n}\nif (cursor && seen.has(cursor)) errors.push({ code: 'WORKFLOW_LOOP', message: 'The steps loop back to ' + cursor });\nif (workflow && !order.length) errors.push({ code: 'WORKFLOW_NO_STEPS', message: 'No steps follow the start step' });\nconst stages = wnodes.filter((n) => clean(n.type) === 'workflow-step' || clean(n.type) === 'workflow-gate');\nif (order.length && stages.length > order.length) warnings.push({ code: 'STEPS_OFF_THE_PATH', message: (stages.length - order.length) + ' step(s) are not on the success path and are left out' });\nlet prefix = order.length ? clean(order[0].id) : '';\nfor (const n of order) { while (prefix && clean(n.id).indexOf(prefix) !== 0) prefix = prefix.slice(0, -1); }\nprefix = prefix.slice(0, prefix.lastIndexOf('-') + 1);\nconst shortId = (n) => clean(n.id).slice(prefix.length) || clean(n.id);\nconst numberOf = (n) => { const m = /^\\s*(\\d+)/.exec(clean(n.label)); return m ? m[1] : ''; };\nconst idByNumber = new Map(order.map((n) => [numberOf(n), shortId(n)]).filter((pair) => pair[0]));\nconst steps = order.map((n) => {\n  const d = n.data || {};\n  const isGate = clean(n.type) === 'workflow-gate';\n  const failure = clean(d.onFailure);\n  const step = { id: shortId(n), title: clean(n.label), kind: isGate ? 'gate' : 'step', status: 'pending', attempts: 0 };\n  if (isGate && clean(d.authority) === 'owner-approval-required') step.owner = true;\n  step.retryable = /can be run again/i.test(failure);\n  const back = /start again from step\\s+(\\d+)/i.exec(failure);\n  if (isGate && back && idByNumber.get(back[1])) step.restartFrom = idByNumber.get(back[1]);\n  return step;\n});\nreturn {\n  contractVersion: '1.0.0',\n  workflowId: clean(workflow && workflow.id),\n  stepCount: steps.length,\n  record: { runId: '', status: 'running', restarts: 0, steps: steps },\n  errors: errors,\n  warnings: warnings,\n  note: 'Name the run (runId) before saving this record, and save it only at an authorized destination.',\n  executionAuthority: 'none (the host and owner must separately authorize every operation)',\n  behavior: 'read-only: reads the named workflow and returns a fresh run record; saves nothing'\n};\n",
+        "allowMutations": false,
+        "dryRun": true,
+        "effects": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "release-notes-harness-demo-harness-runs-agent-release-notes-harness-demo-agent",
+      "type": "runs-agent",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-agent",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "runs this agent",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-harness-follows-workflow-release-notes-harness-demo-workflow",
+      "type": "follows-workflow",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-workflow",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "follows this workflow",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-harness-uses-model-policy-release-notes-harness-demo-model",
+      "type": "uses-model-policy",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-model",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "asks for",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-harness-limited-by-release-notes-harness-demo-guardrails",
+      "type": "limited-by",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-guardrails",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "limited by",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-harness-driven-by-release-notes-harness-demo-controller",
+      "type": "driven-by",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-controller",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "driven by",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-harness-checked-by-release-notes-harness-demo-check",
+      "type": "checked-by",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-check",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "checked by",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-harness-remembers-in-release-notes-harness-demo-memory",
+      "type": "remembers-in",
+      "source": "release-notes-harness-demo-harness",
+      "target": "release-notes-harness-demo-memory",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "remembers in",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-improvement-proposes-changes-to-release-notes-harness-demo-harness",
+      "type": "proposes-changes-to",
+      "source": "release-notes-harness-demo-improvement",
+      "target": "release-notes-harness-demo-harness",
+      "sourcePort": "root",
+      "targetPort": "root",
+      "label": "proposes changes to",
+      "data": {},
+      "style": {
+        "route": "orthogonal",
+        "color": "#72F0E5",
+        "width": 4,
+        "strokes": [
+          {
+            "color": "#72F0E5",
+            "width": 4
+          }
+        ],
+        "showArrow": true,
+        "arrowPosition": "end"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-surface",
+      "type": "surface",
+      "source": "release-notes-harness-demo-root",
+      "target": "release-notes-harness-demo-detail",
+      "sourcePort": "surfaces",
+      "targetPort": "root",
+      "label": "",
+      "data": {
+        "surfaceId": "default"
+      }
+    },
+    {
+      "id": "release-notes-harness-demo-detail-next",
+      "type": "next-face",
+      "source": "release-notes-harness-demo-detail",
+      "target": "release-notes-harness-demo-summary",
+      "sourcePort": "sequence-out",
+      "targetPort": "root",
+      "label": "",
+      "data": {}
+    },
+    {
+      "id": "release-notes-harness-demo-summary-next",
+      "type": "next-face",
+      "source": "release-notes-harness-demo-summary",
+      "target": "release-notes-harness-demo-icon",
+      "sourcePort": "sequence-out",
+      "targetPort": "root",
+      "label": "",
+      "data": {}
+    },
+    {
+      "id": "release-notes-harness-demo-icon-next",
+      "type": "next-face",
+      "source": "release-notes-harness-demo-icon",
+      "target": "release-notes-harness-demo-glyph",
+      "sourcePort": "sequence-out",
+      "targetPort": "root",
+      "label": "",
+      "data": {}
+    },
+    {
+      "id": "release-notes-harness-demo-environment",
+      "type": "environment",
+      "source": "release-notes-harness-demo-root",
+      "target": "release-notes-harness-demo-env",
+      "sourcePort": "environment",
+      "targetPort": "root",
+      "label": "",
+      "data": {}
+    },
+    {
+      "id": "release-notes-harness-demo-ground",
+      "type": "ground",
+      "source": "release-notes-harness-demo-root",
+      "target": "release-notes-harness-demo-welcome",
+      "sourcePort": "ground",
+      "targetPort": "root",
+      "label": "",
+      "data": {}
+    }
+  ],
+  "groups": [],
+  "scripts": []
+}
