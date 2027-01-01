@@ -550,7 +550,7 @@
         },
         "content": {
           "kind": "markdown",
-          "value": "# Operations\n\nCoordinate manufacturing operations for a fictional medical-supply business. Track invented inventory, suppliers and orders; no actual clinical or regulated product claims.\n\n**Work areas**\n\n- Stockroom and inventory\n- Procurement and supplier management\n- Production, quality and incident tracking\n\nAll records, people and business activity in this workspace are synthetic. No actual private company material belongs here."
+          "value": "# Operations\n\nCoordinate manufacturing operations for a fictional medical-supply business. Track invented inventory, suppliers and orders; no actual clinical or regulated product claims.\n\n**Work areas**\n\n- Stockroom and inventory — stock ledger and node class demonstration (open the Stockroom portal)\n- Procurement and supplier management\n- Production, quality and incident tracking\n\nAll records, people and business activity in this workspace are synthetic. No actual private company material belongs here."
         }
       },
       "ports": [
@@ -561,6 +561,21 @@
           "direction": "bidirectional",
           "dataType": "any",
           "angle": 270
+        },
+        {
+          "id": "work-area",
+          "key": "work-area",
+          "label": "work-area",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "position": {
+            "side": "right",
+            "offset": 0.5
+          },
+          "allowedEdgeTypes": [
+            "reference"
+          ]
         }
       ],
       "handles": [
@@ -572,6 +587,22 @@
           "dataType": "any",
           "angle": 270,
           "portId": "root"
+        },
+        {
+          "id": "work-area",
+          "key": "work-area",
+          "label": "work-area",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "position": {
+            "side": "right",
+            "offset": 0.5
+          },
+          "allowedEdgeTypes": [
+            "reference"
+          ],
+          "portId": "work-area"
         }
       ]
     },
@@ -625,6 +656,98 @@
           "dataType": "any",
           "angle": 270,
           "portId": "root"
+        }
+      ]
+    },
+    {
+      "id": "f3440a83-e20d-48d3-9ce7-e28a7ccdec34",
+      "type": "portal",
+      "label": "Stockroom",
+      "position": {
+        "x": 830,
+        "y": 0
+      },
+      "width": 600,
+      "height": 360,
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "american-panascope-operations",
+          "nodeId": "f3440a83-e20d-48d3-9ce7-e28a7ccdec34"
+        },
+        "sourceRef": "github://mikemartinez1974/public/test-graphs/american-panascope/operations/stockroom/root.node",
+        "sourceNodeId": "c940183d-2c54-4c86-b63a-d0475f0f900f",
+        "target": {
+          "ref": "github://mikemartinez1974/public/test-graphs/american-panascope/operations/stockroom/root.node",
+          "endpoint": "github://mikemartinez1974/public/test-graphs/american-panascope/operations/stockroom/root.node:root",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Stockroom"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "security": "prompt"
+      },
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 270,
+          "position": {
+            "side": "top",
+            "offset": 0.5
+          }
+        },
+        {
+          "id": "department",
+          "key": "department",
+          "label": "department",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "allowedEdgeTypes": [
+            "reference"
+          ]
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 270,
+          "position": {
+            "side": "top",
+            "offset": 0.5
+          },
+          "portId": "root"
+        },
+        {
+          "id": "department",
+          "key": "department",
+          "label": "department",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "position": {
+            "side": "left",
+            "offset": 0.5
+          },
+          "allowedEdgeTypes": [
+            "reference"
+          ],
+          "portId": "department"
         }
       ]
     }
@@ -688,6 +811,25 @@
       "label": "",
       "style": {},
       "data": {}
+    },
+    {
+      "id": "8736c619-cb13-4a95-bb18-8a1fcf161355",
+      "type": "reference",
+      "source": "461db478-f5ad-4297-b1e9-a387b05b4328",
+      "target": "f3440a83-e20d-48d3-9ce7-e28a7ccdec34",
+      "sourcePort": "work-area",
+      "targetPort": "department",
+      "label": "stockroom",
+      "style": {
+        "showArrow": true,
+        "arrowPosition": "end",
+        "route": "orthogonal"
+      },
+      "data": {
+        "classRef": "tlz://twilite.zone/library/edges/leads-to/root.node",
+        "edgeClassKey": "leads-to",
+        "edgeClassRef": "tlz://twilite.zone/library/edges/leads-to/root.node"
+      }
     }
   ],
   "settings": {
